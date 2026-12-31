@@ -1,0 +1,7 @@
+fastapi[standard]
+sqlalchemy
+psycopg[binary]
+bcrypt
+pyjwt
+google-genai
+python-dotenv

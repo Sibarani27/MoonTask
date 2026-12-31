@@ -1,0 +1,854 @@
+{
+  "info": {
+    "name": "MoonTask API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Jalankan Login lebih dulu. Semua endpoint lain memakai Bearer token."
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "task_id",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base_url}}/auth/login",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "auth",
+            "login"
+          ]
+        },
+        "description": "Login dan menyimpan token JWT otomatis.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"andi\",\n  \"password\": \"password123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "response": [
+        {
+          "name": "Berhasil",
+          "originalRequest": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Login dan menyimpan token JWT otomatis.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"andi\",\n  \"password\": \"password123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "code": 200,
+          "status": "OK",
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"access_token\": \"<token-jwt>\",\n  \"token_type\": \"bearer\"\n}"
+        },
+        {
+          "name": "Password salah",
+          "originalRequest": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Login dan menyimpan token JWT otomatis.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"andi\",\n  \"password\": \"password123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "code": 401,
+          "status": "Unauthorized",
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"detail\": \"Username atau password salah\"\n}"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 200) pm.collectionVariables.set(\"token\", pm.response.json().access_token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Daftar user",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/users",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "users"
+          ]
+        },
+        "description": "Daftar user untuk dropdown assignee.",
+        "header": []
+      },
+      "response": [
+        {
+          "name": "Berhasil",
+          "originalRequest": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/users",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users"
+              ]
+            },
+            "description": "Daftar user untuk dropdown assignee.",
+            "header": []
+          },
+          "code": 200,
+          "status": "OK",
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"id\": 1,\n    \"name\": \"Andi\",\n    \"username\": \"andi\"\n  },\n  {\n    \"id\": 2,\n    \"name\": \"Budi\",\n    \"username\": \"budi\"\n  },\n  {\n    \"id\": 3,\n    \"name\": \"Citra\",\n    \"username\": \"citra\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Tambah task",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base_url}}/tasks",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "tasks"
+          ]
+        },
+        "description": "Membuat task. status: todo, in_progress, atau done.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Buat ERD\",\n  \"description\": \"Pakai dbdiagram.io\",\n  \"status\": \"todo\",\n  \"deadline\": \"2026-12-31\",\n  \"assignee_id\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "name": "Berhasil",
+          "originalRequest": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/tasks",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tasks"
+              ]
+            },
+            "description": "Membuat task. status: todo, in_progress, atau done.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Buat ERD\",\n  \"description\": \"Pakai dbdiagram.io\",\n  \"status\": \"todo\",\n  \"deadline\": \"2026-12-31\",\n  \"assignee_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "code": 201,
+          "status": "Created",
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"title\": \"Buat ERD\",\n  \"description\": \"Pakai dbdiagram.io\",\n  \"status\": \"todo\",\n  \"deadline\": \"2026-12-31\",\n  \"assignee_id\": 1,\n  \"id\": 1,\n  \"assignee\": {\n    \"id\": 1,\n    \"name\": \"Andi\",\n    \"username\": \"andi\"\n  },\n  \"created_at\": \"2026-12-31T09:00:00\",\n  \"updated_at\": \"2026-12-31T09:00:00\"\n}"
+        },
+        {
+          "name": "Assignee tidak ada",
+          "originalRequest": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/tasks",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tasks"
+              ]
+            },
+            "description": "Membuat task. status: todo, in_progress, atau done.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Buat ERD\",\n  \"description\": \"Pakai dbdiagram.io\",\n  \"status\": \"todo\",\n  \"deadline\": \"2026-12-31\",\n  \"assignee_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "code": 400,
+          "status": "Bad Request",
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"detail\": \"Assignee tidak ditemukan\"\n}"
+        }
+      ],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) pm.collectionVariables.set(\"task_id\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Daftar task",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/tasks",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "tasks"
+          ]
+        },
+        "description": "Semua task, diurutkan berdasarkan deadline.",
+        "header": []
+      },
+      "response": [
+        {
+          "name": "Berhasil",
+          "originalRequest": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/tasks",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tasks"
+              ]
+            },
+            "description": "Semua task, diurutkan berdasarkan deadline.",
+            "header": []
+          },
+          "code": 200,
+          "status": "OK",
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"title\": \"Buat ERD\",\n    \"description\": \"Pakai dbdiagram.io\",\n    \"status\": \"todo\",\n    \"deadline\": \"2026-12-31\",\n    \"assignee_id\": 1,\n    \"id\": 1,\n    \"assignee\": {\n      \"id\": 1,\n      \"name\": \"Andi\",\n      \"username\": \"andi\"\n    },\n    \"created_at\": \"2026-12-31T09:00:00\",\n    \"updated_at\": \"2026-12-31T09:00:00\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Detail task",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/tasks/{{task_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "tasks",
+            "{{task_id}}"
+          ]
+        },
+        "description": "Satu task berdasarkan ID.",
+        "header": []
+      },
+      "response": [
+        {
+          "name": "Berhasil",
+          "originalRequest": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/tasks/{{task_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tasks",
+                "{{task_id}}"
+              ]
+            },
+            "description": "Satu task berdasarkan ID.",
+            "header": []
+          },
+          "code": 200,
+          "status": "OK",
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"title\": \"Buat ERD\",\n  \"description\": \"Pakai dbdiagram.io\",\n  \"status\": \"todo\",\n  \"deadline\": \"2026-12-31\",\n  \"assignee_id\": 1,\n  \"id\": 1,\n  \"assignee\": {\n    \"id\": 1,\n    \"name\": \"Andi\",\n    \"username\": \"andi\"\n  },\n  \"created_at\": \"2026-12-31T09:00:00\",\n  \"updated_at\": \"2026-12-31T09:00:00\"\n}"
+        },
+        {
+          "name": "Task tidak ditemukan",
+          "originalRequest": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/tasks/{{task_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tasks",
+                "{{task_id}}"
+              ]
+            },
+            "description": "Satu task berdasarkan ID.",
+            "header": []
+          },
+          "code": 404,
+          "status": "Not Found",
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"detail\": \"Task tidak ditemukan\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Edit task",
+      "request": {
+        "method": "PUT",
+        "url": {
+          "raw": "{{base_url}}/tasks/{{task_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "tasks",
+            "{{task_id}}"
+          ]
+        },
+        "description": "Mengganti seluruh data task.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Buat ERD MoonTask\",\n  \"description\": \"Pakai dbdiagram.io\",\n  \"status\": \"in_progress\",\n  \"deadline\": \"2026-12-31\",\n  \"assignee_id\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "name": "Berhasil",
+          "originalRequest": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}/tasks/{{task_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tasks",
+                "{{task_id}}"
+              ]
+            },
+            "description": "Mengganti seluruh data task.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Buat ERD MoonTask\",\n  \"description\": \"Pakai dbdiagram.io\",\n  \"status\": \"in_progress\",\n  \"deadline\": \"2026-12-31\",\n  \"assignee_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "code": 200,
+          "status": "OK",
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"title\": \"Buat ERD MoonTask\",\n  \"description\": \"Pakai dbdiagram.io\",\n  \"status\": \"in_progress\",\n  \"deadline\": \"2026-12-31\",\n  \"assignee_id\": 1,\n  \"id\": 1,\n  \"assignee\": {\n    \"id\": 1,\n    \"name\": \"Andi\",\n    \"username\": \"andi\"\n  },\n  \"created_at\": \"2026-12-31T09:00:00\",\n  \"updated_at\": \"2026-12-31T09:00:00\"\n}"
+        },
+        {
+          "name": "Task tidak ditemukan",
+          "originalRequest": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{base_url}}/tasks/{{task_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tasks",
+                "{{task_id}}"
+              ]
+            },
+            "description": "Mengganti seluruh data task.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Buat ERD MoonTask\",\n  \"description\": \"Pakai dbdiagram.io\",\n  \"status\": \"in_progress\",\n  \"deadline\": \"2026-12-31\",\n  \"assignee_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "code": 404,
+          "status": "Not Found",
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"detail\": \"Task tidak ditemukan\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Ubah status",
+      "request": {
+        "method": "PATCH",
+        "url": {
+          "raw": "{{base_url}}/tasks/{{task_id}}/status",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "tasks",
+            "{{task_id}}",
+            "status"
+          ]
+        },
+        "description": "Mengubah status saja.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"done\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "name": "Berhasil",
+          "originalRequest": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{base_url}}/tasks/{{task_id}}/status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tasks",
+                "{{task_id}}",
+                "status"
+              ]
+            },
+            "description": "Mengubah status saja.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"done\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "code": 200,
+          "status": "OK",
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"title\": \"Buat ERD MoonTask\",\n  \"description\": \"Pakai dbdiagram.io\",\n  \"status\": \"done\",\n  \"deadline\": \"2026-12-31\",\n  \"assignee_id\": 1,\n  \"id\": 1,\n  \"assignee\": {\n    \"id\": 1,\n    \"name\": \"Andi\",\n    \"username\": \"andi\"\n  },\n  \"created_at\": \"2026-12-31T09:00:00\",\n  \"updated_at\": \"2026-12-31T09:00:00\"\n}"
+        },
+        {
+          "name": "Task tidak ditemukan",
+          "originalRequest": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{base_url}}/tasks/{{task_id}}/status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tasks",
+                "{{task_id}}",
+                "status"
+              ]
+            },
+            "description": "Mengubah status saja.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"done\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "code": 404,
+          "status": "Not Found",
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"detail\": \"Task tidak ditemukan\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Hapus task",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{base_url}}/tasks/{{task_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "tasks",
+            "{{task_id}}"
+          ]
+        },
+        "description": "Menghapus task.",
+        "header": []
+      },
+      "response": [
+        {
+          "name": "Berhasil",
+          "originalRequest": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/tasks/{{task_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tasks",
+                "{{task_id}}"
+              ]
+            },
+            "description": "Menghapus task.",
+            "header": []
+          },
+          "code": 204,
+          "status": "No Content",
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": ""
+        },
+        {
+          "name": "Task tidak ditemukan",
+          "originalRequest": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{base_url}}/tasks/{{task_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tasks",
+                "{{task_id}}"
+              ]
+            },
+            "description": "Menghapus task.",
+            "header": []
+          },
+          "code": 404,
+          "status": "Not Found",
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"detail\": \"Task tidak ditemukan\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Chatbot",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{base_url}}/chat",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "chat"
+          ]
+        },
+        "description": "Bertanya tentang data task. Memerlukan GEMINI_API_KEY di backend.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Berapa jumlah task yang sudah selesai?\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "name": "Berhasil",
+          "originalRequest": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/chat",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "chat"
+              ]
+            },
+            "description": "Bertanya tentang data task. Memerlukan GEMINI_API_KEY di backend.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Berapa jumlah task yang sudah selesai?\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "code": 200,
+          "status": "OK",
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"reply\": \"Ada 1 task yang sudah selesai.\"\n}"
+        }
+      ]
+    }
+  ]
+}
